@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tentang Proyek · Kunjungan Wisatawan Jawa Barat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <header>
+    <div class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><i class="bi bi-graph-up-arrow"></i></span>
+          <span>
+            <p class="brand-title">DASHBOARD KUNJUNGAN WISATAWAN</p>
+            <p class="brand-sub">Objek Wisata Jawa Barat 2014–2024 · Kelompok 13 · Data Warehouse</p>
+          </span>
+        </a>
+        <img src="assets/logo-pcr.png" alt="Politeknik Caltex Riau" class="pcr-logo"
+             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pcr-logo-fallback',textContent:'Politeknik Caltex Riau'}))">
+      </div>
+    </div>
+    <nav class="navbar navbar-expand-md mainnav">
+      <div class="container">
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="index.html"><i class="bi bi-house-door-fill"></i>Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#latar"><i class="bi bi-info-circle-fill"></i>Tentang Proyek</a></li>
+            <li class="nav-item"><a class="nav-link" href="#skema"><i class="bi bi-diagram-3-fill"></i>Skema DW</a></li>
+            <li class="nav-item"><a class="nav-link" href="#etl"><i class="bi bi-arrow-repeat"></i>Proses ETL</a></li>
+            <li class="nav-item"><a class="nav-link" href="#tim"><i class="bi bi-people-fill"></i>Tim</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page">
+    <div class="container" style="max-width: 1100px">
+
+      <div class="banner"><i class="bi bi-circle-fill" style="font-size:.6rem"></i>Informasi Proyek Data Warehouse</div>
+
+      <div class="cardx mb-3" id="latar">
+        <div class="cardx-title">Latar belakang</div>
+        <p>Jawa Barat memiliki banyak objek wisata yang tersebar di 27 kabupaten/kota. Data kunjungan dari tahun ke tahun tersimpan terpisah dan sulit dibandingkan secara langsung.</p>
+        <p>Proyek ini membangun data warehouse untuk memantau kunjungan wisatawan tahun 2014–2024, dibagi menjadi tiga periode: <strong>Pra-Pandemi</strong> (2014–2019), <strong>Pandemi</strong> (2020–2021), dan <strong>Pemulihan</strong> (2022–2024).</p>
+        <p class="text-secondary small">Sumber data: data terbuka kunjungan wisatawan Jawa Barat (lengkapi nama dan tautan sumber sesuai sheet “Sumber” pada berkas data).</p>
+      </div>
+
+      <div class="cardx mb-3">
+        <div class="cardx-title">Perancangan 4 langkah Kimball</div>
+        <div class="row g-3">
+          <div class="col-md-6 col-lg-3"><div class="fw-semibold">1. Proses bisnis</div><p class="small text-secondary">Pemantauan kunjungan wisatawan ke objek wisata di Jawa Barat tahun 2014–2024.</p></div>
+          <div class="col-md-6 col-lg-3"><div class="fw-semibold">2. Grain</div><p class="small text-secondary">Grain 1: jumlah pengunjung per wilayah, tahun, jenis wisatawan, dan periode. Grain 2: total wisatawan per kabupaten/kota.</p></div>
+          <div class="col-md-6 col-lg-3"><div class="fw-semibold">3. Dimensi</div><p class="small text-secondary">Wilayah, Waktu, Jenis Wisatawan, dan Periode.</p></div>
+          <div class="col-md-6 col-lg-3"><div class="fw-semibold">4. Fakta</div><p class="small text-secondary">Jumlah pengunjung dan total wisatawan.</p></div>
+        </div>
+      </div>
+
+      <div class="cardx mb-3" id="skema">
+        <div class="cardx-title">Skema data warehouse</div>
+        <div class="schema">
+          <div class="col">
+            <div class="tbl dim"><h4>dim_wilayah</h4><ul><li>wilayah_key (PK)</li><li>kode_kabupaten_kota</li><li>nama_kabupaten_kota</li><li>tipe_wilayah</li><li>nama_provinsi</li></ul></div>
+            <div class="tbl dim"><h4>dim_waktu</h4><ul><li>waktu_key (PK)</li><li>tahun</li></ul></div>
+          </div>
+          <div class="col">
+            <div class="tbl fact"><h4>fact_jumlah_pengunjung</h4><ul><li>wilayah_key (FK)</li><li>waktu_key (FK)</li><li>jenis_wisatawan_key (FK)</li><li>periode_key (FK)</li><li>jumlah_pengunjung</li></ul></div>
+            <div class="tbl fact"><h4>fact_total_wisatawan</h4><ul><li>wilayah_key (FK)</li><li>total_wisatawan</li></ul></div>
+          </div>
+          <div class="col">
+            <div class="tbl dim"><h4>dim_jenis_wisatawan</h4><ul><li>jenis_wisatawan_key (PK)</li><li>jenis_wisatawan</li></ul></div>
+            <div class="tbl dim"><h4>dim_periode</h4><ul><li>periode_key (PK)</li><li>nama_periode</li><li>tahun_awal</li><li>tahun_akhir</li></ul></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cardx mb-3" id="etl">
+        <div class="cardx-title">Proses ETL (Tableau Prep Builder)</div>
+        <div class="accordion" id="etlAcc">
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#e1">1. Extract: membaca data mentah</button></h3>
+            <div id="e1" class="accordion-collapse collapse show" data-bs-parent="#etlAcc"><div class="accordion-body text-secondary">Berkas Excel data pengunjung objek wisata Jawa Barat dibaca ke Tableau Prep Builder, lalu sheet data dipakai sebagai input alur kerja.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#e2">2. Transform: pembersihan data</button></h3>
+            <div id="e2" class="accordion-collapse collapse" data-bs-parent="#etlAcc"><div class="accordion-body text-secondary">Menangani nilai kosong, membuang kolom yang tidak diperlukan (id, F2, satuan), merapikan teks (hapus spasi, huruf kapital seragam), dan memfilter baris yang tidak valid.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#e3">3. Transform: field turunan dan kunci</button></h3>
+            <div id="e3" class="accordion-collapse collapse" data-bs-parent="#etlAcc"><div class="accordion-body text-secondary">Membuat tipe wilayah (Kota/Kabupaten), kunci dimensi (wilayah, waktu, jenis wisatawan, periode), serta pengelompokan tahun ke dalam periode Pra-Pandemi, Pandemi, dan Pemulihan.</div></div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header"><button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#e4">4. Load: tabel dimensi dan fakta</button></h3>
+            <div id="e4" class="accordion-collapse collapse" data-bs-parent="#etlAcc"><div class="accordion-body text-secondary">Aggregate membentuk empat tabel dimensi (27, 11, 2, dan 3 baris) dan dua tabel fakta, lalu seluruhnya dikeluarkan lewat step Output untuk dipakai di Tableau.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="text-center"><a href="index.html" class="btn btn-dark rounded-pill px-4" style="background:var(--slate);border:0">Buka Dashboard <i class="bi bi-arrow-right ms-1"></i></a></div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="tim">
+    <div class="container" style="max-width: 1100px">
+      <div class="row g-4">
+        <div class="col-md-3">
+          <h5>Tentang</h5>
+          <p>Proyek UAS Data Warehouse. Pemantauan kunjungan wisatawan ke objek wisata di Jawa Barat tahun 2014–2024.</p>
+        </div>
+        <div class="col-md-3">
+          <h5>Anggota Kelompok 13</h5>
+          <div class="person"><strong>Azri Kamilah Putri</strong>2555301033 · 2 TI C</div>
+          <div class="person"><strong>Inayah Azzahra Faradhiba</strong>2555301087 · 2 TI C</div>
+        </div>
+        <div class="col-md-3">
+          <h5>Pengampu</h5>
+          <div class="person"><strong>Dosen</strong>Mutia Sari Zulvi, S.S.T., M.M.S.I.</div>
+          <div class="person"><strong>PLP</strong>Asmawati, S.Tr.Kom</div>
+        </div>
+        <div class="col-md-3">
+          <h5>Menu</h5>
+          <div class="person"><a href="index.html">Dashboard</a></div>
+          <div class="person"><a href="#latar">Tentang Proyek</a></div>
+          <div class="person"><a href="#skema">Skema DW</a></div>
+          <div class="person"><a href="#etl">Proses ETL</a></div>
+        </div>
+      </div>
+      <div class="copy">2026 © Politeknik Caltex Riau | Program Studi Teknik Informatika | Kelompok 13</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

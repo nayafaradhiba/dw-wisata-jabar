@@ -1,0 +1,146 @@
+/* ==========================================================
+   Dashboard Kunjungan Wisatawan Jawa Barat 2014-2024
+   Layout mengikuti gaya dashboard kbp.pcr.ac.id:
+   header 2 logo, navbar gelap berikon, tab, dropdown, kartu putih.
+   Font: Playfair Display (judul brand) + Inter
+   ========================================================== */
+
+:root {
+  --bg: #eef2f7;
+  --slate: #2f4156;
+  --banner: #5b6f8a;
+  --teal: #1f9d97;
+  --ink: #1f2d3a;
+  --muted: #6b7a89;
+  --line: #e1e7ee;
+  --gold: #b8893b;
+
+  /* warna periode: SAMAKAN dengan warna di Tableau */
+  --pra: #2a7f8e;
+  --pandemi: #c0562f;
+  --pemulihan: #5b8a4a;
+
+  --accent: var(--banner);
+}
+html[data-period="pra"]       { --accent: var(--pra); }
+html[data-period="pandemi"]   { --accent: var(--pandemi); }
+html[data-period="pemulihan"] { --accent: var(--pemulihan); }
+
+html { scroll-behavior: smooth; }
+body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); font-size: .94rem; line-height: 1.65; }
+h1, h2, h3, h4, .serif { font-family: "Playfair Display", Georgia, serif; }
+a { color: var(--teal); }
+
+/* ---------- Header (2 logo) ---------- */
+.topbar { background: #fff; padding: .75rem 0; }
+.topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.brand { display: flex; align-items: center; gap: .9rem; text-decoration: none; color: var(--ink); }
+.brand-mark {
+  width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+  background: linear-gradient(135deg, var(--slate), var(--teal)); color: #fff; font-size: 1.4rem; flex: none;
+}
+.brand-title { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.12rem; line-height: 1.2; margin: 0; letter-spacing: .01em; }
+.brand-sub { font-size: .74rem; color: var(--muted); margin: 0; letter-spacing: .03em; }
+.pcr-logo { height: 40px; width: auto; }
+.pcr-logo-fallback { font-family: "Playfair Display", serif; font-weight: 700; font-style: italic; color: var(--slate); font-size: 1.3rem; }
+
+/* ---------- Navbar gelap ---------- */
+.mainnav { background: var(--slate); position: sticky; top: 0; z-index: 1030; }
+.mainnav .navbar-nav { margin: 0 auto; }
+.mainnav .nav-link { color: rgba(255,255,255,.82); font-size: .84rem; padding: .85rem 1.05rem; display: flex; align-items: center; gap: .45rem; transition: background .2s, color .2s; }
+.mainnav .nav-link:hover, .mainnav .nav-link.active { color: #fff; background: rgba(255,255,255,.08); }
+.mainnav .navbar-toggler { border-color: rgba(255,255,255,.4); margin: .4rem 0; }
+.mainnav .navbar-toggler-icon { filter: invert(1); }
+
+/* ---------- Konten ---------- */
+.page { padding: 1.6rem 0 3.5rem; }
+.page-narrow { max-width: 900px; margin: 0 auto; }
+
+.toolbar { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .8rem; margin-bottom: 1rem; }
+.kbp-tabs { display: flex; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.kbp-tab {
+  background: none; border: 1px solid transparent; border-bottom: 0; padding: .6rem 1rem; margin-bottom: -1px;
+  font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #2b6cb0; cursor: pointer;
+  border-radius: 4px 4px 0 0;
+}
+.kbp-tab:hover { color: var(--slate); }
+.kbp-tab.active { background: #fff; color: var(--ink); border-color: var(--line); }
+.select-wrap select { border: 1px solid #cdd6e0; border-radius: 4px; padding: .38rem .7rem; font-size: .85rem; background: #fff; color: var(--ink); }
+.select-wrap select:focus { outline: 2px solid color-mix(in srgb, var(--teal) 40%, transparent); }
+
+.banner {
+  background: var(--accent); color: #fff; text-align: center; font-weight: 700; font-size: .85rem;
+  letter-spacing: .04em; text-transform: uppercase; padding: .85rem 1rem; margin-bottom: 1rem; border-radius: 2px;
+  transition: background .35s;
+}
+.banner i { margin-right: .4rem; }
+
+.cardx { background: #fff; border-radius: 2px; padding: 1.1rem 1.4rem 1.4rem; height: 100%; box-shadow: 0 1px 2px rgba(31,45,58,.04); }
+.cardx-title {
+  font-family: "Inter", sans-serif; color: var(--teal); font-weight: 700; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+  padding-bottom: .7rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line);
+}
+.cardx p:last-child { margin-bottom: 0; }
+
+/* KPI */
+.kpi { background: #fff; border-radius: 2px; padding: 1rem 1.2rem; display: flex; align-items: center; gap: .9rem; height: 100%; border-left: 4px solid var(--accent); transition: border-color .35s; }
+.kpi i { font-size: 1.5rem; color: var(--accent); transition: color .35s; }
+.kpi .num { font-family: "Playfair Display", serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
+.kpi .lbl { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+
+/* Kontrol */
+.chip-row { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  border: 1px solid #cdd6e0; background: #fff; color: var(--ink); border-radius: 999px; padding: .3rem .85rem; font-size: .8rem;
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; transition: all .2s;
+}
+.chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--banner)); }
+.chip:hover { border-color: var(--c, var(--banner)); }
+.chip.active { background: var(--c, var(--banner)); color: #fff; border-color: var(--c, var(--banner)); }
+.chip.active .dot { background: #fff; }
+.chip[data-period="pra"] { --c: var(--pra); }
+.chip[data-period="pandemi"] { --c: var(--pandemi); }
+.chip[data-period="pemulihan"] { --c: var(--pemulihan); }
+.form-switch .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
+
+.period-info { border-left: 4px solid var(--accent); padding-left: 1rem; transition: border-color .35s; }
+.period-info .yrs { font-family: "Playfair Display", serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); transition: color .35s; }
+.fade-swap { animation: fadeSwap .4s ease; }
+@keyframes fadeSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Tableau */
+tableau-viz { display: block; width: 100%; }
+.viz-placeholder {
+  min-height: 460px; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 2rem;
+  background: repeating-linear-gradient(45deg, #fafbfd, #fafbfd 12px, #f2f5f9 12px, #f2f5f9 24px); border-radius: 2px;
+}
+.status-line { font-size: .8rem; color: var(--muted); }
+.status-line strong { color: var(--accent); }
+
+/* Halaman Tentang */
+.schema { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); align-items: center; }
+.schema .col { display: grid; gap: 1rem; }
+.tbl { background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; font-size: .82rem; }
+.tbl h4 { font-family: "Inter", sans-serif; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; margin: 0; padding: .5rem .8rem; color: #fff; }
+.tbl ul { list-style: none; margin: 0; padding: .55rem .8rem; color: var(--muted); }
+.tbl.dim h4 { background: var(--slate); }
+.tbl.fact h4 { background: var(--gold); }
+.tbl.fact { border-color: var(--gold); }
+@media (max-width: 767px) { .schema { grid-template-columns: 1fr; } }
+.accordion-button:not(.collapsed) { background: rgba(31,157,151,.08); color: var(--slate); box-shadow: none; }
+.accordion-button:focus { box-shadow: none; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--slate); color: rgba(255,255,255,.72); padding: 2.6rem 0 1.1rem; font-size: .84rem; }
+.site-footer h5 { font-family: "Inter", sans-serif; color: var(--teal); font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .9rem; }
+.site-footer .person { margin-bottom: .7rem; }
+.site-footer .person strong { color: #fff; display: block; font-weight: 600; }
+.site-footer a { color: #8fd3cf; text-decoration: none; }
+.site-footer a:hover { color: #fff; }
+.site-footer .copy { border-top: 1px solid rgba(255,255,255,.12); margin-top: 1.6rem; padding-top: .9rem; font-size: .74rem; }
+
+@media (max-width: 575px) {
+  .brand-title { font-size: 1rem; }
+  .pcr-logo { height: 30px; }
+  .brand-sub { display: none; }
+}
