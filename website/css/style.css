@@ -1,9 +1,4 @@
-/* ==========================================================
-   Dashboard Kunjungan Wisatawan Jawa Barat 2014-2024
-   Layout mengikuti gaya dashboard kbp.pcr.ac.id:
-   header 2 logo, navbar gelap berikon, tab, dropdown, kartu putih.
-   Font: Playfair Display (judul brand) + Inter
-   ========================================================== */
+
 
 :root {
   --bg: #eef2f7;
@@ -27,8 +22,8 @@ html[data-period="pandemi"]   { --accent: var(--pandemi); }
 html[data-period="pemulihan"] { --accent: var(--pemulihan); }
 
 html { scroll-behavior: smooth; }
-body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); font-size: .94rem; line-height: 1.65; }
-h1, h2, h3, h4, .serif { font-family: "Playfair Display", Times New Roman, serif; }
+body { font-family: "Times New Roman", Times, Georgia, serif; background: var(--bg); color: var(--ink); font-size: 1rem; line-height: 1.6; }
+h1, h2, h3, h4, .serif { font-family: "Times New Roman", Times, Georgia, serif; }
 a { color: var(--teal); }
 
 /* ---------- Header (2 logo) ---------- */
@@ -39,10 +34,10 @@ a { color: var(--teal); }
   width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
   background: linear-gradient(135deg, var(--slate), var(--teal)); color: #fff; font-size: 1.4rem; flex: none;
 }
-.brand-title { font-family: "Playfair Display", Times New Roman,  serif; font-weight: 700; font-size: 1.12rem; line-height: 1.2; margin: 0; letter-spacing: .01em; }
+.brand-title { font-family: "Times New Roman", Times, Georgia, serif; font-weight: 700; font-size: 1.2rem; line-height: 1.2; margin: 0; letter-spacing: .02em; }
 .brand-sub { font-size: .74rem; color: var(--muted); margin: 0; letter-spacing: .03em; }
 .pcr-logo { height: 40px; width: auto; }
-.pcr-logo-fallback { font-family: "Playfair Display", Times New Roman, serif; font-weight: 700; font-style: italic; color: var(--slate); font-size: 1.3rem; }
+.pcr-logo-fallback { font-family: Georgia, "Times New Roman", Times,serif; font-weight: 700; font-style: italic; color: var(--slate); font-size: 1.3rem; }
 
 /* ---------- Navbar gelap ---------- */
 .mainnav { background: var(--slate); position: sticky; top: 0; z-index: 1030; }
@@ -77,7 +72,7 @@ a { color: var(--teal); }
 
 .cardx { background: #fff; border-radius: 2px; padding: 1.1rem 1.4rem 1.4rem; height: 100%; box-shadow: 0 1px 2px rgba(31,45,58,.04); }
 .cardx-title {
-  font-family: "Inter", sans-serif; color: var(--teal); font-weight: 700; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
+   font-family: "Times New Roman", Times, Georgia, serif; color: var(--teal); font-weight: 700; font-size: .8rem; letter-spacing: .05em; text-transform: uppercase;
   padding-bottom: .7rem; margin-bottom: 1rem; border-bottom: 1px solid var(--line);
 }
 .cardx p:last-child { margin-bottom: 0; }
@@ -85,8 +80,7 @@ a { color: var(--teal); }
 /* KPI */
 .kpi { background: #fff; border-radius: 2px; padding: 1rem 1.2rem; display: flex; align-items: center; gap: .9rem; height: 100%; border-left: 4px solid var(--accent); transition: border-color .35s; }
 .kpi i { font-size: 1.5rem; color: var(--accent); transition: color .35s; }
-.kpi .num { font-family: "Playfair Display", Times New Roman, serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
-.kpi .lbl { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.kpi .num { font-family: "Times New Roman", Times, Georgia, serif; font-size: 1.8rem; font-weight: 700; line-height: 1; }
 
 /* Kontrol */
 .chip-row { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -104,7 +98,7 @@ a { color: var(--teal); }
 .form-switch .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
 
 .period-info { border-left: 4px solid var(--accent); padding-left: 1rem; transition: border-color .35s; }
-.period-info .yrs { font-family: "Playfair Display", Times New Roman, serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); transition: color .35s; }
+.period-info .yrs { font-family: "Times New Roman", Times, Georgia, serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); transition: color .35s; }
 .fade-swap { animation: fadeSwap .4s ease; }
 @keyframes fadeSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
@@ -121,8 +115,7 @@ tableau-viz { display: block; width: 100%; }
 .schema { display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); align-items: center; }
 .schema .col { display: grid; gap: 1rem; }
 .tbl { background: #fff; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; font-size: .82rem; }
-.tbl h4 { font-family: "Inter", sans-serif; font-size: .74rem; letter-spacing: .06em; text-transform: uppercase; margin: 0; padding: .5rem .8rem; color: #fff; }
-.tbl ul { list-style: none; margin: 0; padding: .55rem .8rem; color: var(--muted); }
+.tbl h4 { font-family: "Times New Roman", Times, Georgia, serif; font-size: .85rem; letter-spacing: .06em; text-transform: uppercase; margin: 0; padding: .5rem .8rem; color: #fff; }
 .tbl.dim h4 { background: var(--slate); }
 .tbl.fact h4 { background: var(--gold); }
 .tbl.fact { border-color: var(--gold); }
@@ -132,7 +125,7 @@ tableau-viz { display: block; width: 100%; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--slate); color: rgba(255,255,255,.72); padding: 2.6rem 0 1.1rem; font-size: .84rem; }
-.site-footer h5 { font-family: "Inter", sans-serif; color: var(--teal); font-size: .76rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .9rem; }
+.site-footer h5 { font-family: "Times New Roman", Times, Georgia, serif; color: var(--teal); font-size: .9rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; margin-bottom: .9rem; }
 .site-footer .person { margin-bottom: .7rem; }
 .site-footer .person strong { color: #fff; display: block; font-weight: 600; }
 .site-footer a { color: #8fd3cf; text-decoration: none; }
