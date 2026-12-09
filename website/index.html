@@ -1,16 +1,20 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dashboard Kunjungan Wisatawan Jawa Barat 2014–2024</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
+
 <body>
 
   <!-- ===== HEADER: judul + kelompok (kiri), logo PCR (kanan) ===== -->
@@ -25,18 +29,23 @@
           </span>
         </a>
         <img src="assets/logo-pcr.png" alt="Politeknik Caltex Riau" class="pcr-logo"
-             onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pcr-logo-fallback',textContent:'Politeknik Caltex Riau'}))">
+          onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'pcr-logo-fallback',textContent:'Politeknik Caltex Riau'}))">
       </div>
     </div>
     <nav class="navbar navbar-expand-md mainnav">
       <div class="container">
-        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
+        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#menu"
+          aria-label="Menu"><span class="navbar-toggler-icon"></span></button>
         <div class="collapse navbar-collapse" id="menu">
           <ul class="navbar-nav">
-            <li class="nav-item"><a class="nav-link active" href="index.html"><i class="bi bi-house-door-fill"></i>Dashboard</a></li>
-            <li class="nav-item"><a class="nav-link" href="tentang.html#latar"><i class="bi bi-info-circle-fill"></i>Tentang Proyek</a></li>
-            <li class="nav-item"><a class="nav-link" href="tentang.html#skema"><i class="bi bi-diagram-3-fill"></i>Skema DW</a></li>
-            <li class="nav-item"><a class="nav-link" href="tentang.html#etl"><i class="bi bi-arrow-repeat"></i>Proses ETL</a></li>
+            <li class="nav-item"><a class="nav-link active" href="index.html"><i
+                  class="bi bi-house-door-fill"></i>Dashboard</a></li>
+            <li class="nav-item"><a class="nav-link" href="tentang.html#latar"><i
+                  class="bi bi-info-circle-fill"></i>Tentang Proyek</a></li>
+            <li class="nav-item"><a class="nav-link" href="tentang.html#skema"><i class="bi bi-diagram-3-fill"></i>Skema
+                DW</a></li>
+            <li class="nav-item"><a class="nav-link" href="tentang.html#etl"><i class="bi bi-arrow-repeat"></i>Proses
+                ETL</a></li>
             <li class="nav-item"><a class="nav-link" href="#tim"><i class="bi bi-people-fill"></i>Tim</a></li>
           </ul>
         </div>
@@ -55,7 +64,8 @@
           <button class="kbp-tab" data-jenis="mancanegara">Mancanegara</button>
         </div>
         <div class="select-wrap d-flex align-items-center gap-3">
-          <div class="form-check form-switch mb-0" title="Sorot: periode terpilih diberi warna, lainnya abu-abu. Filter: hanya periode terpilih yang tampil.">
+          <div class="form-check form-switch mb-0"
+            title="Sorot: periode terpilih diberi warna, lainnya abu-abu. Filter: hanya periode terpilih yang tampil.">
             <input class="form-check-input" type="checkbox" role="switch" id="modeSwitch" checked>
             <label class="form-check-label small" for="modeSwitch">Mode sorot</label>
           </div>
@@ -68,31 +78,65 @@
         </div>
       </div>
 
-      <div class="banner"><i class="bi bi-circle-fill" style="font-size:.6rem"></i><span id="bannerText">Data kunjungan wisatawan · semua periode</span></div>
+      <div class="banner"><i class="bi bi-circle-fill" style="font-size:.6rem"></i><span id="bannerText">Data kunjungan
+          wisatawan · semua periode</span></div>
 
       <!-- KPI -->
       <div class="row g-3 mb-3">
-        <div class="col-6 col-md-3"><div class="kpi"><i class="bi bi-geo-alt-fill"></i><div><div class="num" data-count="27">27</div><div class="lbl">Kabupaten / Kota</div></div></div></div>
-        <div class="col-6 col-md-3"><div class="kpi"><i class="bi bi-calendar3"></i><div><div class="num">11</div><div class="lbl">Tahun data</div></div></div></div>
-        <div class="col-6 col-md-3"><div class="kpi"><i class="bi bi-people-fill"></i><div><div class="num">2</div><div class="lbl">Jenis wisatawan</div></div></div></div>
-        <div class="col-6 col-md-3"><div class="kpi"><i class="bi bi-layers-fill"></i><div><div class="num">3</div><div class="lbl">Periode analisis</div></div></div></div>
+        <div class="col-6 col-md-3">
+          <div class="kpi"><i class="bi bi-geo-alt-fill"></i>
+            <div>
+              <div class="num" data-count="27">27</div>
+              <div class="lbl">Kabupaten / Kota</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi"><i class="bi bi-calendar3"></i>
+            <div>
+              <div class="num">11</div>
+              <div class="lbl">Tahun data</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi"><i class="bi bi-people-fill"></i>
+            <div>
+              <div class="num">2</div>
+              <div class="lbl">Jenis wisatawan</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="kpi"><i class="bi bi-layers-fill"></i>
+            <div>
+              <div class="num">3</div>
+              <div class="lbl">Periode analisis</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- Dashboard Tableau -->
       <div class="cardx mb-3">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 cardx-title">
           <span>Dashboard Kunjungan Wisatawan</span>
-          <a id="openPublic" class="small text-decoration-none text-transform-none d-none" target="_blank" rel="noopener" href="#" style="text-transform:none;letter-spacing:0">Buka di Tableau Public <i class="bi bi-box-arrow-up-right"></i></a>
+          <a id="openPublic" class="small text-decoration-none text-transform-none d-none" target="_blank"
+            rel="noopener" href="#" style="text-transform:none;letter-spacing:0">Buka di Tableau Public <i
+              class="bi bi-box-arrow-up-right"></i></a>
         </div>
         <tableau-viz id="tableauViz" class="d-none" hide-tabs toolbar="bottom"></tableau-viz>
         <div id="vizPlaceholder" class="viz-placeholder">
           <div>
             <i class="bi bi-bar-chart-line fs-1 d-block mb-2" style="color:var(--teal)"></i>
             <h2 class="h5">Dashboard Tableau akan tampil di sini</h2>
-            <p class="mb-0" data-f="msg">Setelah dashboard dipublikasikan ke Tableau Public, tempel URL-nya di <code>js/config.js</code>.<br>Tab dan dropdown di atas sudah berfungsi dan akan mengendalikan dashboard begitu tersambung.</p>
+            <p class="mb-0" data-f="msg">Setelah dashboard dipublikasikan ke Tableau Public, tempel URL-nya di
+              <code>js/config.js</code>.<br>Tab dan dropdown di atas sudah berfungsi dan akan mengendalikan dashboard
+              begitu tersambung.</p>
           </div>
         </div>
-        <div class="status-line mt-3">Tampilan: <strong id="statusText">Semua periode</strong> <button id="resetBtn" class="btn btn-link btn-sm p-0 ms-2">Reset</button></div>
+        <div class="status-line mt-3">Tampilan: <strong id="statusText">Semua periode</strong> <button id="resetBtn"
+            class="btn btn-link btn-sm p-0 ms-2">Reset</button></div>
       </div>
 
       <!-- Info periode + cara membaca -->
@@ -114,12 +158,19 @@
           </div>
         </div>
         <div class="col-lg-7">
-          <div class="cardx">
-            <div class="cardx-title">Temuan utama</div>
+          <div class="card">
+            <div class="card-title">Temuan utama</div>
             <ul class="mb-0 text-secondary">
-              <li><strong class="text-body">Tren tahunan:</strong> isi dengan tahun kunjungan tertinggi dan terendah dari grafik tren.</li>
-              <li><strong class="text-body">Wilayah teratas:</strong> isi dengan kabupaten/kota yang mendominasi dan perubahannya saat pandemi.</li>
-              <li><strong class="text-body">Jenis wisatawan:</strong> isi dengan perbandingan nusantara dan mancanegara di tiap periode.</li>
+              <li><strong class="text-body">Tren tahunan:</strong> Kunjungan tertinggi terjadi pada tahun 2024 (64,5
+                juta pengunjung) dan terendah pada tahun 2020 (23,3 juta pengunjung) akibat pandemi, dengan tren jangka
+                panjang yang cenderung naik namun berfluktuasi tajam.</li>
+              <li><strong class="text-body">Wilayah teratas:</strong> Kabupaten Karawang, Kabupaten Bogor, dan Kabupaten
+                Bandung Barat mendominasi total kunjungan. Saat pandemi, wilayah yang bergantung pada wisata massal
+                seperti Karawang mengalami penurunan paling dalam.</li>
+              <li><strong class="text-body">Jenis wisatawan:</strong> Wisatawan nusantara mendominasi (sekitar 98,14%).
+                Saat pandemi, wisatawan mancanegara turun lebih ekstrem (-96,4%) dibanding nusantara (-40,9%). Pada masa
+                pemulihan, nusantara sudah melampaui level pra-pandemi (+33,4%), sedangkan mancanegara masih tertinggal
+                jauh di bawah level pra-pandemi.</li>
             </ul>
           </div>
         </div>
@@ -133,7 +184,8 @@
       <div class="row g-4">
         <div class="col-md-3">
           <h5>Tentang</h5>
-          <p>Proyek UAS Data Warehouse. Pemantauan kunjungan wisatawan ke objek wisata di Jawa Barat tahun 2014–2024.</p>
+          <p>Proyek UAS Data Warehouse. Pemantauan kunjungan wisatawan ke objek wisata di Jawa Barat tahun 2014–2024.
+          </p>
         </div>
         <div class="col-md-3">
           <h5>Anggota Kelompok 13</h5>
@@ -165,4 +217,5 @@
   </script>
   <script src="js/dashboard.js" type="module"></script>
 </body>
+
 </html>

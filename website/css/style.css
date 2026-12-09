@@ -28,7 +28,7 @@ html[data-period="pemulihan"] { --accent: var(--pemulihan); }
 
 html { scroll-behavior: smooth; }
 body { font-family: "Inter", system-ui, sans-serif; background: var(--bg); color: var(--ink); font-size: .94rem; line-height: 1.65; }
-h1, h2, h3, h4, .serif { font-family: "Playfair Display", Georgia, serif; }
+h1, h2, h3, h4, .serif { font-family: "Playfair Display", Times New Roman, serif; }
 a { color: var(--teal); }
 
 /* ---------- Header (2 logo) ---------- */
@@ -39,10 +39,10 @@ a { color: var(--teal); }
   width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
   background: linear-gradient(135deg, var(--slate), var(--teal)); color: #fff; font-size: 1.4rem; flex: none;
 }
-.brand-title { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.12rem; line-height: 1.2; margin: 0; letter-spacing: .01em; }
+.brand-title { font-family: "Playfair Display", Times New Roman,  serif; font-weight: 700; font-size: 1.12rem; line-height: 1.2; margin: 0; letter-spacing: .01em; }
 .brand-sub { font-size: .74rem; color: var(--muted); margin: 0; letter-spacing: .03em; }
 .pcr-logo { height: 40px; width: auto; }
-.pcr-logo-fallback { font-family: "Playfair Display", serif; font-weight: 700; font-style: italic; color: var(--slate); font-size: 1.3rem; }
+.pcr-logo-fallback { font-family: "Playfair Display", Times New Roman, serif; font-weight: 700; font-style: italic; color: var(--slate); font-size: 1.3rem; }
 
 /* ---------- Navbar gelap ---------- */
 .mainnav { background: var(--slate); position: sticky; top: 0; z-index: 1030; }
@@ -85,7 +85,7 @@ a { color: var(--teal); }
 /* KPI */
 .kpi { background: #fff; border-radius: 2px; padding: 1rem 1.2rem; display: flex; align-items: center; gap: .9rem; height: 100%; border-left: 4px solid var(--accent); transition: border-color .35s; }
 .kpi i { font-size: 1.5rem; color: var(--accent); transition: color .35s; }
-.kpi .num { font-family: "Playfair Display", serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
+.kpi .num { font-family: "Playfair Display", Times New Roman, serif; font-size: 1.7rem; font-weight: 700; line-height: 1; }
 .kpi .lbl { font-size: .74rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
 
 /* Kontrol */
@@ -104,7 +104,7 @@ a { color: var(--teal); }
 .form-switch .form-check-input:checked { background-color: var(--accent); border-color: var(--accent); }
 
 .period-info { border-left: 4px solid var(--accent); padding-left: 1rem; transition: border-color .35s; }
-.period-info .yrs { font-family: "Playfair Display", serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); transition: color .35s; }
+.period-info .yrs { font-family: "Playfair Display", Times New Roman, serif; font-size: 1.5rem; font-weight: 700; color: var(--accent); transition: color .35s; }
 .fade-swap { animation: fadeSwap .4s ease; }
 @keyframes fadeSwap { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
